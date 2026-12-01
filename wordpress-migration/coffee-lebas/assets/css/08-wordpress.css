@@ -274,7 +274,10 @@
   border-bottom: 1px solid var(--line-strong);
 }
 
-.pdp .single_add_to_cart_button {
+/* WooCommerce paints `.button.alt` purple with higher specificity, so the brand
+   colours are declared again at matching specificity. */
+.pdp .single_add_to_cart_button,
+.woocommerce .pdp button.single_add_to_cart_button.button.alt {
   flex: 1 1 220px;
   min-height: 48px;
   display: inline-flex;
@@ -290,13 +293,19 @@
   transition: background var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
 }
 
-.pdp .single_add_to_cart_button:hover {
+.pdp .single_add_to_cart_button:hover,
+.woocommerce .pdp button.single_add_to_cart_button.button.alt:hover {
   background: transparent;
   color: var(--onyx);
 }
 
 .pdp .single_add_to_cart_button.disabled,
-.pdp .single_add_to_cart_button:disabled {
+.pdp .single_add_to_cart_button:disabled,
+.woocommerce .pdp button.single_add_to_cart_button.button.alt.disabled,
+.woocommerce .pdp button.single_add_to_cart_button.button.alt:disabled,
+.woocommerce .pdp button.single_add_to_cart_button.button.alt.disabled:hover {
+  background: var(--onyx);
+  color: var(--cream);
   opacity: 0.45;
   cursor: not-allowed;
 }
@@ -420,6 +429,8 @@
 }
 
 .woo-endpoint .button,
+body .woo-endpoint a.button.alt,
+body .woo-endpoint button.button.alt,
 .woo-endpoint .wc-block-components-button,
 .woo-endpoint input[type='submit'] {
   display: inline-flex;
@@ -438,6 +449,8 @@
 }
 
 .woo-endpoint .button:hover,
+body .woo-endpoint a.button.alt:hover,
+body .woo-endpoint button.button.alt:hover,
 .woo-endpoint input[type='submit']:hover {
   background: transparent;
   color: var(--onyx);

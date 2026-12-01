@@ -488,7 +488,10 @@ function cl_breadcrumbs( $items = array() ) {
 	if ( ! $items ) {
 		$items = array();
 
-		if ( function_exists( 'is_shop' ) && ! is_front_page() ) {
+		$cl_in_shop_context = function_exists( 'is_woocommerce' )
+			&& ( is_woocommerce() || is_cart() || is_checkout() );
+
+		if ( $cl_in_shop_context && ! is_front_page() ) {
 			$items[] = array(
 				'label' => __( 'فروشگاه', 'coffee-lebas' ),
 				'url'   => cl_shop_url(),
@@ -510,8 +513,9 @@ function cl_breadcrumbs( $items = array() ) {
 			$items[] = array( 'label' => get_the_title() );
 		} elseif ( is_search() ) {
 			$items[] = array( 'label' => get_search_query() );
-		} elseif ( is_archive() ) {
-			$items[] = array( 'label' => get_the_archive_title() );
+		} elseif ( is_archive() && ! ( function_exists( 'is_shop' ) && is_shop() ) ) {
+			// get_the_archive_title() returns markup and an "Archives:" prefix.
+			$items[] = array( 'label' => wp_strip_all_tags( get_the_archive_title() ) );
 		}
 	}
 
