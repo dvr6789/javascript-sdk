@@ -18,9 +18,10 @@ import './Hero.css';
  *  - one requestAnimationFrame loop eases the rendered progress toward that
  *    target (frame-rate independent exponential smoothing, ~85ms time constant,
  *    short enough that the film still feels bolted to the wheel);
- *  - `currentTime` is written at most once per frame and only when the new time
- *    differs from the decoded position by more than half a frame, which avoids
- *    flooding the media element with seeks it would have to drop;
+ *  - only ONE seek is ever in flight: the loop records the time it wants and the
+ *    next seek is issued from the `seeked` handler, so the media element is
+ *    never flooded with seeks it would silently drop and restart (that flooding
+ *    is what makes a scrubbed film feel stiff and lag behind the wheel);
  *  - the loop stops as soon as it converges, so an idle page does no work.
  *
  * Encoding notes (files in /public/media):
@@ -114,6 +115,34 @@ export function Hero() {
       content.style.visibility = fade >= 1 ? 'hidden' : '';
     };
 
+    // Seeking is the expensive part of a scrub: the decoder has to walk from the
+    // nearest keyframe. Writing `currentTime` again before the previous seek has
+    // committed makes Chrome abandon it and restart, which measured at ~2
+    // completed seeks per second instead of ~30 when they are queued one by one.
+    let seeking = false;
+    let wanted = -1;
+    let seekAt = 0;
+
+    const seekTo = (time: number) => {
+      if (seeking) {
+        wanted = time;
+        return;
+      }
+      if (Math.abs(time - video.currentTime) <= MIN_SEEK) return;
+      seeking = true;
+      seekAt = performance.now();
+      wanted = -1;
+      video.currentTime = time;
+    };
+
+    const onSeeked = () => {
+      seeking = false;
+      if (wanted < 0) return;
+      const next = wanted;
+      wanted = -1;
+      seekTo(next);
+    };
+
     const loop = (now: number) => {
       const dt = prev ? Math.min(now - prev, 48) : 16.7;
       prev = now;
@@ -121,13 +150,14 @@ export function Hero() {
       eased += (target - eased) * (1 - Math.exp(-dt / SMOOTHING_MS));
       if (Math.abs(target - eased) < 0.0005) eased = target;
 
-      if (duration > 0) {
-        const time = Math.min(eased * duration, duration - 0.02);
-        if (Math.abs(time - video.currentTime) > MIN_SEEK) video.currentTime = time;
-      }
+      // Watchdog: a media element that never reports `seeked` (error, unseekable
+      // source) must not leave the queue locked and the loop spinning.
+      if (seeking && now - seekAt > 600) seeking = false;
+
+      if (duration > 0) seekTo(Math.min(eased * duration, duration - 0.02));
       paintText();
 
-      if (eased === target) {
+      if (eased === target && !seeking && wanted < 0) {
         raf = 0;
         prev = 0;
         return;
@@ -187,6 +217,7 @@ export function Hero() {
     video.addEventListener('loadedmetadata', onMeta);
     video.addEventListener('loadeddata', onMeta);
     video.addEventListener('canplay', onReady);
+    video.addEventListener('seeked', onSeeked);
     video.addEventListener('error', onError);
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize);
@@ -202,6 +233,7 @@ export function Hero() {
       video.removeEventListener('loadedmetadata', onMeta);
       video.removeEventListener('loadeddata', onMeta);
       video.removeEventListener('canplay', onReady);
+      video.removeEventListener('seeked', onSeeked);
       video.removeEventListener('error', onError);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);

@@ -10,9 +10,10 @@
  *   1. the scroll listener only stores a target progress (passive, no DOM work);
  *   2. one requestAnimationFrame loop eases the rendered progress toward it with
  *      frame-rate independent smoothing (~85ms time constant);
- *   3. currentTime is written at most once per frame and only when it differs
- *      from the decoded position by more than half a frame, so the media element
- *      is never flooded with seeks it would have to drop;
+ *   3. only ONE seek is ever in flight: the loop records the time it wants and the
+ *      next seek is issued from the `seeked` handler, so the media element is
+ *      never flooded with seeks it would silently drop and restart (that flooding
+ *      is what makes a scrubbed film feel stiff and lag behind the wheel);
  *   4. the loop stops as soon as it converges — an idle page does no work.
  *
  * Encoding (see assets/videos): H.264, faststart, a keyframe every ~0.25s.
@@ -73,6 +74,34 @@
       content.style.visibility = fade >= 1 ? 'hidden' : '';
     }
 
+    // Seeking is the expensive part of a scrub: the decoder has to walk from the
+    // nearest keyframe. Writing currentTime again before the previous seek has
+    // committed makes Chrome abandon it and restart, which measured at ~2
+    // completed seeks per second instead of ~30 when they are queued one by one.
+    var seeking = false;
+    var wanted = -1;
+    var seekAt = 0;
+
+    function seekTo(time) {
+      if (seeking) {
+        wanted = time;
+        return;
+      }
+      if (Math.abs(time - video.currentTime) <= MIN_SEEK) return;
+      seeking = true;
+      seekAt = performance.now();
+      wanted = -1;
+      video.currentTime = time;
+    }
+
+    function onSeeked() {
+      seeking = false;
+      if (wanted < 0) return;
+      var next = wanted;
+      wanted = -1;
+      seekTo(next);
+    }
+
     function loop(now) {
       var dt = prev ? Math.min(now - prev, 48) : 16.7;
       prev = now;
@@ -80,13 +109,14 @@
       eased += (target - eased) * (1 - Math.exp(-dt / SMOOTHING_MS));
       if (Math.abs(target - eased) < 0.0005) eased = target;
 
-      if (duration > 0) {
-        var time = Math.min(eased * duration, duration - 0.02);
-        if (Math.abs(time - video.currentTime) > MIN_SEEK) video.currentTime = time;
-      }
+      // Watchdog: a media element that never reports `seeked` (error, unseekable
+      // source) must not leave the queue locked and the loop spinning.
+      if (seeking && now - seekAt > 600) seeking = false;
+
+      if (duration > 0) seekTo(Math.min(eased * duration, duration - 0.02));
       paintText();
 
-      if (eased === target) {
+      if (eased === target && !seeking && wanted < 0) {
         raf = 0;
         prev = 0;
         return;
@@ -144,6 +174,7 @@
       video.pause();
     });
     video.addEventListener('canplay', onReady);
+    video.addEventListener('seeked', onSeeked);
     video.addEventListener('error', onError);
 
     window.addEventListener('scroll', onScroll, { passive: true });
