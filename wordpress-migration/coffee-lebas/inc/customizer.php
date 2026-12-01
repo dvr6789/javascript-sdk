@@ -1,0 +1,146 @@
+<?php
+/**
+ * Customizer — the handful of fields the design exposes to the shop owner.
+ *
+ * Everything is a theme mod, so a child theme or a filter can override it and no
+ * content lives in the database schema.
+ *
+ * @package CoffeeLebas
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Register the panels.
+ *
+ * @param WP_Customize_Manager $wp_customize Customizer.
+ */
+function cl_customize_register( $wp_customize ) {
+	$wp_customize->add_panel(
+		'cl_panel',
+		array(
+			'title'    => __( 'کافه لباس', 'coffee-lebas' ),
+			'priority' => 25,
+		)
+	);
+
+	/* ---- Hero copy ------------------------------------------------------ */
+	$wp_customize->add_section(
+		'cl_hero',
+		array(
+			'title' => __( 'بخش هیرو', 'coffee-lebas' ),
+			'panel' => 'cl_panel',
+		)
+	);
+
+	$hero_fields = array(
+		'cl_hero_eyebrow'  => array( __( 'متن بالای عنوان', 'coffee-lebas' ), 'text', 'Autumn — Winter 2026' ),
+		'cl_hero_title'    => array( __( 'عنوان', 'coffee-lebas' ), 'text', 'استایل جدیدت را کشف کن' ),
+		'cl_hero_lead'     => array( __( 'توضیح', 'coffee-lebas' ), 'textarea', 'جدیدترین ترندهای دنیای مد، انتخابی برای زیبایی و اعتمادبه‌نفس تو' ),
+		'cl_hero_cta'      => array( __( 'متن دکمه', 'coffee-lebas' ), 'text', 'مشاهده کالکشن' ),
+		'cl_hero_cta_url'  => array( __( 'لینک دکمه', 'coffee-lebas' ), 'url', '' ),
+		'cl_hero_link'     => array( __( 'متن لینک دوم', 'coffee-lebas' ), 'text', 'داستان کافه لباس' ),
+		'cl_hero_link_url' => array( __( 'لینک دوم', 'coffee-lebas' ), 'url', '' ),
+	);
+
+	foreach ( $hero_fields as $id => $field ) {
+		$wp_customize->add_setting(
+			$id,
+			array(
+				'default'           => $field[2],
+				'sanitize_callback' => 'url' === $field[1] ? 'esc_url_raw' : 'sanitize_text_field',
+				'transport'         => 'refresh',
+			)
+		);
+
+		$wp_customize->add_control(
+			$id,
+			array(
+				'label'   => $field[0],
+				'section' => 'cl_hero',
+				'type'    => $field[1],
+			)
+		);
+	}
+
+	/* ---- Section images -------------------------------------------------- */
+	$wp_customize->add_section(
+		'cl_images',
+		array(
+			'title'       => __( 'تصاویر بخش‌ها', 'coffee-lebas' ),
+			'panel'       => 'cl_panel',
+			'description' => __( 'تصاویر بخش‌های کالکشن جدید، بنر تخفیف و درباره ما. اندازه پیشنهادی ۱۲۰۰×۱۵۰۰ پیکسل است.', 'coffee-lebas' ),
+		)
+	);
+
+	$image_fields = array(
+		'cl_image_collection-new'      => __( 'کالکشن جدید', 'coffee-lebas' ),
+		'cl_image_banner-sale'         => __( 'بنر تخفیف', 'coffee-lebas' ),
+		'cl_image_about-coffee-lebas'  => __( 'درباره کافه لباس', 'coffee-lebas' ),
+		'cl_badge_enamad'              => __( 'نماد اعتماد الکترونیکی', 'coffee-lebas' ),
+		'cl_badge_samandehi'           => __( 'نماد ساماندهی', 'coffee-lebas' ),
+		'cl_badge_secure'              => __( 'نشان پرداخت امن', 'coffee-lebas' ),
+	);
+
+	foreach ( $image_fields as $id => $label ) {
+		$wp_customize->add_setting(
+			$id,
+			array(
+				'default'           => 0,
+				'sanitize_callback' => 'absint',
+			)
+		);
+
+		$wp_customize->add_control(
+			new WP_Customize_Media_Control(
+				$wp_customize,
+				$id,
+				array(
+					'label'     => $label,
+					'section'   => 'cl_images',
+					'mime_type' => 'image',
+				)
+			)
+		);
+	}
+
+	/* ---- Contact + socials ----------------------------------------------- */
+	$wp_customize->add_section(
+		'cl_contact',
+		array(
+			'title' => __( 'اطلاعات تماس', 'coffee-lebas' ),
+			'panel' => 'cl_panel',
+		)
+	);
+
+	$contact_fields = array(
+		'cl_contact_phone'   => array( __( 'تلفن', 'coffee-lebas' ), '۰۲۱-۹۱۰۰۱۲۳۴' ),
+		'cl_contact_email'   => array( __( 'ایمیل', 'coffee-lebas' ), 'hello@coffeelebas.ir' ),
+		'cl_contact_address' => array( __( 'نشانی', 'coffee-lebas' ), 'تهران، خیابان ولیعصر، بالاتر از پارک ساعی، پلاک ۲۴، طبقه دوم' ),
+		'cl_contact_hours'   => array( __( 'ساعات کاری', 'coffee-lebas' ), 'شنبه تا پنجشنبه، ۱۰:۰۰ تا ۱۹:۰۰' ),
+		'cl_social_instagram' => array( __( 'اینستاگرام', 'coffee-lebas' ), 'https://instagram.com/' ),
+		'cl_social_telegram' => array( __( 'تلگرام', 'coffee-lebas' ), 'https://telegram.org/' ),
+		'cl_social_whatsapp' => array( __( 'واتساپ', 'coffee-lebas' ), 'https://wa.me/989123456789' ),
+		'cl_social_pinterest' => array( __( 'پینترست', 'coffee-lebas' ), 'https://pinterest.com/' ),
+	);
+
+	foreach ( $contact_fields as $id => $field ) {
+		$wp_customize->add_setting(
+			$id,
+			array(
+				'default'           => $field[1],
+				'sanitize_callback' => 0 === strpos( $id, 'cl_social_' ) ? 'esc_url_raw' : 'sanitize_text_field',
+			)
+		);
+
+		$wp_customize->add_control(
+			$id,
+			array(
+				'label'   => $field[0],
+				'section' => 'cl_contact',
+				'type'    => 0 === strpos( $id, 'cl_social_' ) ? 'url' : 'text',
+			)
+		);
+	}
+}
+add_action( 'customize_register', 'cl_customize_register' );
