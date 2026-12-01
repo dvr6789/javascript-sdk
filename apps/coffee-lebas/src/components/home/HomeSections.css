@@ -1,0 +1,258 @@
+/* ==========================================================================
+   Editorial split (new collection / about)
+   ========================================================================== */
+
+.split {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: clamp(1.6rem, 5vw, 5.5rem);
+}
+
+.split--reverse .split__media {
+  order: 2;
+}
+
+.split__media {
+  position: relative;
+}
+
+.split__media .smart-image {
+  width: 100%;
+}
+
+.split__caption {
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: -1.9rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.26em;
+  color: var(--taupe);
+}
+
+.split__panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.1rem;
+  padding-block: 0.5rem;
+}
+
+.split__title {
+  font-size: var(--fs-h2);
+  line-height: 1.35;
+  max-width: 22ch;
+}
+
+.split__text {
+  font-size: var(--fs-sm);
+  line-height: 2.05;
+  color: var(--ink-muted);
+  max-width: 48ch;
+}
+
+.split__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-block: 0.2rem 0.6rem;
+}
+
+.split__list li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: var(--fs-xs);
+  color: var(--ink);
+}
+
+.split__list li::before {
+  content: '';
+  width: 14px;
+  height: 1px;
+  background: var(--rose-deep);
+  flex: none;
+}
+
+.about-brand {
+  background: var(--cream);
+}
+
+.about-brand__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6rem 2.4rem;
+  padding-block: 0.8rem 1.2rem;
+  margin-block: 0.2rem;
+  border-block: 1px solid var(--line);
+  width: 100%;
+}
+
+.about-brand__stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.about-brand__value {
+  font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.about-brand__label {
+  font-size: var(--fs-xxs);
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Sale banner
+   ========================================================================== */
+
+.sale-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(360px, 52vh, 540px);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--onyx);
+}
+
+.sale-banner__image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+}
+
+.sale-banner__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to left,
+    rgba(28, 25, 24, 0.72),
+    rgba(28, 25, 24, 0.4) 60%,
+    rgba(28, 25, 24, 0.3)
+  );
+}
+
+.sale-banner__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.9rem;
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  color: #fff;
+}
+
+.sale-banner__eyebrow {
+  font-size: var(--fs-xxs);
+  letter-spacing: 0.36em;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.sale-banner__title {
+  color: #fff;
+  font-size: clamp(1.6rem, 3.6vw, 2.9rem);
+  line-height: 1.3;
+  max-width: 24ch;
+}
+
+.sale-banner__title span {
+  color: var(--rose);
+  font-size: 1.25em;
+  padding-inline: 0.15em;
+}
+
+.sale-banner__text {
+  font-size: var(--fs-sm);
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 44ch;
+}
+
+.sale-banner__content .btn {
+  margin-top: 0.6rem;
+}
+
+/* ==========================================================================
+   Newsletter section
+   ========================================================================== */
+
+.newsletter-section {
+  background: var(--cream-deep);
+  padding-block: clamp(3rem, 6vw, 5.5rem);
+}
+
+.newsletter-section__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4rem;
+  text-align: center;
+}
+
+.newsletter-section__inner .section-head {
+  margin-bottom: 0.2rem;
+  flex-direction: column;
+  align-items: center;
+}
+
+.newsletter-section__inner .section-head__text {
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.newsletter-section__inner .section-title {
+  max-width: 26ch;
+}
+
+.newsletter-section__inner .section-lead {
+  text-align: center;
+}
+
+.newsletter-section__note {
+  font-size: var(--fs-xxs);
+  color: var(--ink-muted);
+}
+
+.newsletter-section__mark {
+  color: var(--rose-deep);
+  opacity: 0.7;
+  margin-top: 0.2rem;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .split {
+    grid-template-columns: 1fr;
+    gap: 2.6rem;
+  }
+
+  .split--reverse .split__media {
+    order: 0;
+  }
+
+  .split__media .smart-image {
+    max-height: 520px;
+  }
+
+  .split__caption {
+    bottom: -1.6rem;
+  }
+
+  .split__title {
+    max-width: none;
+  }
+
+  .split__panel .btn {
+    width: 100%;
+  }
+}

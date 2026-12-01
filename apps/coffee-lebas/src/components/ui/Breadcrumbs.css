@@ -1,0 +1,26 @@
+.breadcrumbs {
+  font-size: var(--fs-xxs);
+  color: var(--ink-muted);
+  padding-block: 1.1rem 0;
+}
+
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.breadcrumbs li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.breadcrumbs a:hover {
+  color: var(--ink);
+}
+
+.breadcrumbs li span[aria-hidden] {
+  color: var(--taupe-soft);
+}

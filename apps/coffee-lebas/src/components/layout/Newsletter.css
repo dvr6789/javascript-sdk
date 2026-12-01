@@ -1,0 +1,91 @@
+.newsletter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  width: 100%;
+}
+
+.newsletter input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+  background: transparent;
+  padding: 0.6rem 0;
+  font-size: var(--fs-sm);
+  transition: border-color var(--dur) var(--ease-out);
+}
+
+.newsletter input::placeholder {
+  color: var(--taupe-soft);
+}
+
+.newsletter input:focus {
+  outline: none;
+  border-color: var(--onyx);
+}
+
+.newsletter button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--onyx);
+  transition: gap var(--dur) var(--ease-out), opacity var(--dur) var(--ease-out);
+}
+
+.newsletter button:hover {
+  gap: 0.75rem;
+  opacity: 0.7;
+}
+
+.newsletter__error {
+  flex-basis: 100%;
+  font-size: var(--fs-xxs);
+  color: #a3403f;
+}
+
+.newsletter.is-done {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: 0.6rem;
+  color: var(--ink);
+  font-size: var(--fs-xs);
+  line-height: 1.8;
+}
+
+.newsletter.is-done svg {
+  color: #5a7a5f;
+  flex: none;
+  margin-top: 2px;
+}
+
+/* Section variant — centred, generous ------------------------------------ */
+
+.newsletter--section {
+  max-width: 520px;
+  margin-inline: auto;
+}
+
+.newsletter--section input {
+  font-size: 1.02rem;
+  text-align: center;
+  padding-block: 0.9rem;
+}
+
+.newsletter--section button {
+  font-size: var(--fs-sm);
+}
+
+.newsletter--section .newsletter__error {
+  text-align: center;
+}
+
+.newsletter--section.is-done {
+  justify-content: center;
+  text-align: center;
+}

@@ -1,0 +1,43 @@
+# COFFEE LEBAS — development environment for the sandbox preview.
+#
+# The storefront runs from the cloned source (bind mount) with Vite's dev server,
+# so edits in apps/coffee-lebas hot-reload. Dependencies are installed on
+# container start from the committed lockfile into a named volume, which keeps the
+# sandbox checkout free of a Linux node_modules tree.
+services:
+  storefront:
+    image: node:22-bookworm-slim
+    working_dir: /workspace/apps/coffee-lebas
+    command:
+      - sh
+      - -ec
+      - |
+        npm ci --no-audit --no-fund --prefer-offline
+        exec npx vite --host 0.0.0.0 --port 5173
+    volumes:
+      - '${BASE44_PROJECT_ROOT}:/workspace'
+      - storefront_node_modules:/workspace/apps/coffee-lebas/node_modules
+    ports:
+      - '3000:5173'
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+      - BASE44_PREVIEW_MODE
+      - BASE44_PUBLIC_HOST_SUFFIX
+      - BASE44_SANDBOX_HOST_DOMAIN
+      - __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS
+    restart: on-failure
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:5173/').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 90s
+
+volumes:
+  storefront_node_modules:
