@@ -64,3 +64,6 @@ docs/
 # Python bytecode — from running the .github/scripts checks locally.
 __pycache__/
 *.pyc
+
+# One-off theme download served by the dev server, never committed
+apps/coffee-lebas/public/*.zip
