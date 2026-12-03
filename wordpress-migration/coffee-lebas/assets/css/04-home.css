@@ -718,7 +718,9 @@
   width: 100%;
 }
 
-.product-card__img--hover {
+/* Scoped to the card: .smart-image (defined further down) sets
+   position: relative with the same specificity and would otherwise win. */
+.product-card .product-card__img--hover {
   position: absolute;
   inset: 0;
   opacity: 0;
