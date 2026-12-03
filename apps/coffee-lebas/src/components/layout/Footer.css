@@ -160,6 +160,20 @@
   object-fit: contain;
 }
 
+/* A real uploaded seal keeps its own proportions instead of the placeholder box. */
+.trust-badge--seal {
+  width: auto;
+  height: auto;
+  border: 0;
+  padding: 0;
+  overflow: visible;
+}
+
+.trust-badge--seal img {
+  max-height: 56px;
+  width: auto;
+}
+
 .trust-badge img + span {
   display: none;
 }

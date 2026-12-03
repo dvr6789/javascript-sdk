@@ -79,9 +79,13 @@ export function Footer() {
       <div className="shell site-footer__bottom">
         <div className="site-footer__badges" aria-label="نمادهای اعتماد">
           {trustBadges.map((badge) => (
-            <span className="trust-badge" key={badge.file} title={badge.label}>
+            <span
+              className={badge.src ? 'trust-badge trust-badge--seal' : 'trust-badge'}
+              key={badge.file}
+              title={badge.label}
+            >
               <img
-                src={wpImage(badge.file)}
+                src={badge.src ?? wpImage(badge.file)}
                 alt={badge.label}
                 loading="lazy"
                 onError={(event) => {

@@ -773,6 +773,7 @@
   width: var(--cl-enamad-w, auto);
   height: var(--cl-enamad-h, auto);
   max-width: 100%;
+  max-height: var(--cl-enamad-h, 84px);
   object-fit: contain;
 }
 

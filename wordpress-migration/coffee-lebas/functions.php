@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'CL_VERSION', '1.0.3' );
+define( 'CL_VERSION', '1.0.4' );
 define( 'CL_DIR', get_template_directory() );
 define( 'CL_URI', get_template_directory_uri() );
 

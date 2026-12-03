@@ -16,10 +16,14 @@ defined( 'ABSPATH' ) || exit;
 /**
  * The official Enamad snippet, used as the initial value of the setting.
  *
+ * The image points at the seal artwork uploaded to this site's media library
+ * (wp-content/uploads), while the link still opens the official Enamad
+ * verification page for the licence code.
+ *
  * @return string
  */
 function cl_enamad_default_embed() {
-	return "<a referrerpolicy='origin' target='_blank' href='https://trustseal.enamad.ir/?id=9047092&Code=SXbHT2lSRqJKySjX1sib70FBXS2GWElh'><img referrerpolicy='origin' src='https://trustseal.enamad.ir/logo.aspx?id=9047092&Code=SXbHT2lSRqJKySjX1sib70FBXS2GWElh' alt='نماد اعتماد الکترونیکی' style='cursor:pointer' code='SXbHT2lSRqJKySjX1sib70FBXS2GWElh'></a>";
+	return "<a referrerpolicy='origin' target='_blank' href='https://trustseal.enamad.ir/?id=9047092&Code=SXbHT2lSRqJKySjX1sib70FBXS2GWElh'><img referrerpolicy='origin' src='https://coffeelebas.ir/wp-content/uploads/2026/12/enad1stsr.png' alt='نماد اعتماد الکترونیکی' style='cursor:pointer' code='SXbHT2lSRqJKySjX1sib70FBXS2GWElh'></a>";
 }
 
 /**

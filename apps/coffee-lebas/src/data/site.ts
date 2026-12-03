@@ -111,10 +111,15 @@ export const footerColumns = [
 
 /**
  * Trust badges are placeholders: drop the real e-namad / samandehi artwork into
- * /wp-content/uploads/2026/11/ and set `src` to its file name.
+ * /wp-content/uploads/2026/11/ and set `src` to its file name. A badge may carry
+ * an absolute `src` when the artwork is already uploaded to the site.
  */
-export const trustBadges = [
-  { label: 'نماد اعتماد الکترونیکی', file: 'trust-enamad.png' },
+export const trustBadges: { label: string; file: string; src?: string }[] = [
+  {
+    label: 'نماد اعتماد الکترونیکی',
+    file: 'trust-enamad.png',
+    src: 'https://coffeelebas.ir/wp-content/uploads/2026/12/enad1stsr.png',
+  },
   { label: 'ساماندهی', file: 'trust-samandehi.png' },
   { label: 'پرداخت امن', file: 'trust-secure-payment.png' },
 ];
