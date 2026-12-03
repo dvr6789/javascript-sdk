@@ -729,6 +729,53 @@
   display: none;
 }
 
+/* Trust area: optional badges + Enamad seal ------------------------------- */
+
+.site-footer__trust {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.2rem;
+  max-width: 100%;
+}
+
+.site-footer__enamad {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+}
+
+.site-footer__enamad--right {
+  order: -1;
+}
+
+.site-footer__enamad--center {
+  order: 1;
+}
+
+.site-footer__enamad--left {
+  order: 2;
+}
+
+.site-footer__enamad-seal {
+  display: block;
+  max-width: 100%;
+  line-height: 0;
+}
+
+.site-footer__enamad-seal a {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.site-footer__enamad-seal img {
+  display: block;
+  width: var(--cl-enamad-w, auto);
+  height: var(--cl-enamad-h, auto);
+  max-width: 100%;
+  object-fit: contain;
+}
+
 .site-footer__note {
   display: inline-flex;
   align-items: center;

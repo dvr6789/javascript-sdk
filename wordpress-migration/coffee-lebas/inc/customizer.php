@@ -142,5 +142,110 @@ function cl_customize_register( $wp_customize ) {
 			)
 		);
 	}
+
+	/* ---- Enamad trust seal ----------------------------------------------- */
+	$wp_customize->add_section(
+		'cl_enamad',
+		array(
+			'title'       => __( 'نماد اعتماد الکترونیکی (اینماد)', 'coffee-lebas' ),
+			'panel'       => 'cl_panel',
+			'description' => __( 'کد رسمی دریافتی از پنل اینماد را در کادر زیر قرار دهید. نماد در ناحیه اعتماد فوتر نمایش داده می‌شود و لینک آن صفحه تأیید رسمی اینماد را در تب جدید باز می‌کند.', 'coffee-lebas' ),
+		)
+	);
+
+	$wp_customize->add_setting(
+		'cl_enamad_enabled',
+		array(
+			'default'           => true,
+			'sanitize_callback' => 'wp_validate_boolean',
+			'transport'         => 'refresh',
+		)
+	);
+
+	$wp_customize->add_control(
+		'cl_enamad_enabled',
+		array(
+			'label'   => __( 'نمایش نماد اینماد', 'coffee-lebas' ),
+			'section' => 'cl_enamad',
+			'type'    => 'checkbox',
+		)
+	);
+
+	$wp_customize->add_setting(
+		'cl_enamad_embed',
+		array(
+			'default'           => cl_enamad_default_embed(),
+			'sanitize_callback' => 'cl_sanitize_enamad_embed',
+			'transport'         => 'refresh',
+		)
+	);
+
+	$wp_customize->add_control(
+		'cl_enamad_embed',
+		array(
+			'label'       => __( 'کد HTML نماد', 'coffee-lebas' ),
+			'description' => __( 'فقط تگ‌های لینک و تصویر نگه داشته می‌شوند؛ اسکریپت و رویدادهای جاوااسکریپت حذف می‌شوند.', 'coffee-lebas' ),
+			'section'     => 'cl_enamad',
+			'type'        => 'textarea',
+			'input_attrs' => array(
+				'rows' => 6,
+				'dir'  => 'ltr',
+			),
+		)
+	);
+
+	$enamad_size_fields = array(
+		'cl_enamad_width'  => __( 'عرض تصویر (پیکسل)', 'coffee-lebas' ),
+		'cl_enamad_height' => __( 'ارتفاع تصویر (پیکسل)', 'coffee-lebas' ),
+	);
+
+	foreach ( $enamad_size_fields as $id => $label ) {
+		$wp_customize->add_setting(
+			$id,
+			array(
+				'default'           => 0,
+				'sanitize_callback' => 'absint',
+				'transport'         => 'refresh',
+			)
+		);
+
+		$wp_customize->add_control(
+			$id,
+			array(
+				'label'       => $label,
+				'description' => __( 'خالی یا ۰ یعنی اندازه اصلی تصویر.', 'coffee-lebas' ),
+				'section'     => 'cl_enamad',
+				'type'        => 'number',
+				'input_attrs' => array(
+					'min'  => 0,
+					'max'  => 400,
+					'step' => 1,
+				),
+			)
+		);
+	}
+
+	$wp_customize->add_setting(
+		'cl_enamad_align',
+		array(
+			'default'           => 'center',
+			'sanitize_callback' => 'cl_sanitize_enamad_align',
+			'transport'         => 'refresh',
+		)
+	);
+
+	$wp_customize->add_control(
+		'cl_enamad_align',
+		array(
+			'label'   => __( 'تراز نمایش', 'coffee-lebas' ),
+			'section' => 'cl_enamad',
+			'type'    => 'select',
+			'choices' => array(
+				'right'  => __( 'راست', 'coffee-lebas' ),
+				'center' => __( 'وسط', 'coffee-lebas' ),
+				'left'   => __( 'چپ', 'coffee-lebas' ),
+			),
+		)
+	);
 }
 add_action( 'customize_register', 'cl_customize_register' );

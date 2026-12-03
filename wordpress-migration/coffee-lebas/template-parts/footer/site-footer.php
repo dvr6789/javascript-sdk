@@ -63,6 +63,8 @@ foreach ( $cl_badges as $cl_badge_key => $cl_badge_label ) {
 		$cl_visible_badges[ $cl_badge_id ] = $cl_badge_label;
 	}
 }
+
+$cl_enamad = cl_enamad_markup();
 ?>
 <footer class="site-footer">
 	<div class="shell site-footer__top">
@@ -116,13 +118,19 @@ foreach ( $cl_badges as $cl_badge_key => $cl_badge_label ) {
 	</div>
 
 	<div class="shell site-footer__bottom">
-		<?php if ( $cl_visible_badges ) : ?>
-			<div class="site-footer__badges" aria-label="<?php esc_attr_e( 'نمادهای اعتماد', 'coffee-lebas' ); ?>">
-				<?php foreach ( $cl_visible_badges as $cl_badge_id => $cl_badge_label ) : ?>
-					<span class="trust-badge" title="<?php echo esc_attr( $cl_badge_label ); ?>">
-						<?php echo wp_get_attachment_image( $cl_badge_id, 'thumbnail', false, array( 'alt' => $cl_badge_label, 'loading' => 'lazy' ) ); ?>
-					</span>
-				<?php endforeach; ?>
+		<?php if ( $cl_visible_badges || $cl_enamad ) : ?>
+			<div class="site-footer__trust">
+				<?php if ( $cl_visible_badges ) : ?>
+					<div class="site-footer__badges" aria-label="<?php esc_attr_e( 'نمادهای اعتماد', 'coffee-lebas' ); ?>">
+						<?php foreach ( $cl_visible_badges as $cl_badge_id => $cl_badge_label ) : ?>
+							<span class="trust-badge" title="<?php echo esc_attr( $cl_badge_label ); ?>">
+								<?php echo wp_get_attachment_image( $cl_badge_id, 'thumbnail', false, array( 'alt' => $cl_badge_label, 'loading' => 'lazy' ) ); ?>
+							</span>
+						<?php endforeach; ?>
+					</div>
+				<?php endif; ?>
+
+				<?php echo $cl_enamad; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- sanitised in cl_enamad_markup(). ?>
 			</div>
 		<?php endif; ?>
 
