@@ -143,7 +143,7 @@ function cl_customize_register( $wp_customize ) {
 		array(
 			'title'       => __( 'اسلایدر بنر صفحه اصلی', 'coffee-lebas' ),
 			'panel'       => 'cl_panel',
-			'description' => __( 'بین «انتخاب مشتریان» و «کالکشن جدید» نمایش داده می‌شود. برای هر بنر یک تصویر افقی انتخاب کنید (پیشنهاد: ۱۸۰۰×۱۰۰۰ پیکسل). بنرهای بدون تصویر نمایش داده نمی‌شوند؛ برای تغییر یک بنر کافی است تصویرش را عوض کنید.', 'coffee-lebas' ),
+			'description' => __( 'بین «انتخاب مشتریان» و «کالکشن جدید» نمایش داده می‌شود؛ اسلایدها با فلش و نقطه‌ها جابه‌جا می‌شوند. برای هر بنر یک تصویر افقی انتخاب کنید (پیشنهاد: ۱۸۰۰×۱۰۰۰ پیکسل). تا وقتی هیچ بنری تنظیم نشده باشد، سه بنر پیش‌فرض قالب نمایش داده می‌شود.', 'coffee-lebas' ),
 		)
 	);
 
@@ -185,6 +185,43 @@ function cl_customize_register( $wp_customize ) {
 				/* translators: %s: slide number */
 				'label'       => sprintf( __( 'بنر %s — عنوان روی تصویر (اختیاری)', 'coffee-lebas' ), $cl_number ),
 				'description' => __( 'اگر خالی بماند، فقط تصویر نمایش داده می‌شود.', 'coffee-lebas' ),
+				'section'     => 'cl_banners',
+				'type'        => 'text',
+			)
+		);
+
+		$wp_customize->add_setting(
+			'cl_banner_' . $cl_i . '_subtitle',
+			array(
+				'default'           => '',
+				'sanitize_callback' => 'sanitize_text_field',
+			)
+		);
+
+		$wp_customize->add_control(
+			'cl_banner_' . $cl_i . '_subtitle',
+			array(
+				/* translators: %s: slide number */
+				'label'       => sprintf( __( 'بنر %s — توضیح کوتاه (اختیاری)', 'coffee-lebas' ), $cl_number ),
+				'section'     => 'cl_banners',
+				'type'        => 'text',
+			)
+		);
+
+		$wp_customize->add_setting(
+			'cl_banner_' . $cl_i . '_cta',
+			array(
+				'default'           => '',
+				'sanitize_callback' => 'sanitize_text_field',
+			)
+		);
+
+		$wp_customize->add_control(
+			'cl_banner_' . $cl_i . '_cta',
+			array(
+				/* translators: %s: slide number */
+				'label'       => sprintf( __( 'بنر %s — متن دکمه (اختیاری)', 'coffee-lebas' ), $cl_number ),
+				'description' => __( 'اگر خالی بماند، دکمه‌ای روی بنر نمایش داده نمی‌شود.', 'coffee-lebas' ),
 				'section'     => 'cl_banners',
 				'type'        => 'text',
 			)
