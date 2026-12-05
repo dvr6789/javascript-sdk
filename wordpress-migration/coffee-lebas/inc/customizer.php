@@ -63,6 +63,39 @@ function cl_customize_register( $wp_customize ) {
 		);
 	}
 
+	/* ---- Announcement bar ------------------------------------------------ */
+	$wp_customize->add_section(
+		'cl_announcement',
+		array(
+			'title'       => __( 'نوار اطلاعیه بالای سایت', 'coffee-lebas' ),
+			'panel'       => 'cl_panel',
+			'description' => __( 'هر خط، یک پیام در نوار بالای سایت است. برای حذف یک پیام، خط آن را پاک کنید. اگر کادر را خالی بگذارید، متن‌های پیش‌فرض نمایش داده می‌شوند.', 'coffee-lebas' ),
+		)
+	);
+
+	$wp_customize->add_setting(
+		'cl_announcement_text',
+		array(
+			'default'           => '',
+			'sanitize_callback' => 'sanitize_textarea_field',
+			'transport'         => 'refresh',
+		)
+	);
+
+	$wp_customize->add_control(
+		'cl_announcement_text',
+		array(
+			'label'       => __( 'متن پیام‌ها', 'coffee-lebas' ),
+			'description' => __( 'مثال: ارسال رایگان برای خرید نقدی بالای ۹٬۰۰۰٬۰۰۰ تومان', 'coffee-lebas' ),
+			'section'     => 'cl_announcement',
+			'type'        => 'textarea',
+			'input_attrs' => array(
+				'rows' => 4,
+				'dir'  => 'rtl',
+			),
+		)
+	);
+
 	/* ---- Section images -------------------------------------------------- */
 	$wp_customize->add_section(
 		'cl_images',
@@ -100,6 +133,79 @@ function cl_customize_register( $wp_customize ) {
 					'section'   => 'cl_images',
 					'mime_type' => 'image',
 				)
+			)
+		);
+	}
+
+	/* ---- Home banner slider ---------------------------------------------- */
+	$wp_customize->add_section(
+		'cl_banners',
+		array(
+			'title'       => __( 'اسلایدر بنر صفحه اصلی', 'coffee-lebas' ),
+			'panel'       => 'cl_panel',
+			'description' => __( 'بین «انتخاب مشتریان» و «کالکشن جدید» نمایش داده می‌شود. برای هر بنر یک تصویر افقی انتخاب کنید (پیشنهاد: ۱۸۰۰×۱۰۰۰ پیکسل). بنرهای بدون تصویر نمایش داده نمی‌شوند؛ برای تغییر یک بنر کافی است تصویرش را عوض کنید.', 'coffee-lebas' ),
+		)
+	);
+
+	for ( $cl_i = 1; $cl_i <= 6; $cl_i++ ) {
+		$cl_number = cl_fa_digits( $cl_i );
+
+		$wp_customize->add_setting(
+			'cl_banner_' . $cl_i . '_image',
+			array(
+				'default'           => 0,
+				'sanitize_callback' => 'absint',
+			)
+		);
+
+		$wp_customize->add_control(
+			new WP_Customize_Media_Control(
+				$wp_customize,
+				'cl_banner_' . $cl_i . '_image',
+				array(
+					/* translators: %s: slide number */
+					'label'     => sprintf( __( 'بنر %s — تصویر', 'coffee-lebas' ), $cl_number ),
+					'section'   => 'cl_banners',
+					'mime_type' => 'image',
+				)
+			)
+		);
+
+		$wp_customize->add_setting(
+			'cl_banner_' . $cl_i . '_title',
+			array(
+				'default'           => '',
+				'sanitize_callback' => 'sanitize_text_field',
+			)
+		);
+
+		$wp_customize->add_control(
+			'cl_banner_' . $cl_i . '_title',
+			array(
+				/* translators: %s: slide number */
+				'label'       => sprintf( __( 'بنر %s — عنوان روی تصویر (اختیاری)', 'coffee-lebas' ), $cl_number ),
+				'description' => __( 'اگر خالی بماند، فقط تصویر نمایش داده می‌شود.', 'coffee-lebas' ),
+				'section'     => 'cl_banners',
+				'type'        => 'text',
+			)
+		);
+
+		$wp_customize->add_setting(
+			'cl_banner_' . $cl_i . '_link',
+			array(
+				'default'           => '',
+				'sanitize_callback' => 'esc_url_raw',
+			)
+		);
+
+		$wp_customize->add_control(
+			'cl_banner_' . $cl_i . '_link',
+			array(
+				/* translators: %s: slide number */
+				'label'       => sprintf( __( 'بنر %s — لینک (اختیاری)', 'coffee-lebas' ), $cl_number ),
+				'description' => __( 'مثلاً آدرس صفحه فروشگاه یا یک دسته‌بندی.', 'coffee-lebas' ),
+				'section'     => 'cl_banners',
+				'type'        => 'url',
 			)
 		);
 	}

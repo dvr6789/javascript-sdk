@@ -25,6 +25,7 @@ function cl_enqueue_assets() {
 		'cl-cart'     => '06-cart.css',
 		'cl-content'  => '07-content.css',
 		'cl-woo'      => '08-wordpress.css',
+		'cl-banners'  => '09-banners.css',
 	);
 
 	$deps = array( 'cl-fonts' );
@@ -52,6 +53,7 @@ function cl_enqueue_assets() {
 		'cartUrl'      => function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : home_url( '/' ),
 		'wishlistUrl'  => cl_wishlist_url(),
 		'freeShipping' => (float) cl_free_shipping_threshold(),
+		'couponGateways' => function_exists( 'cl_coupon_allowed_gateways' ) ? cl_coupon_allowed_gateways() : array( 'cod' ),
 		'isRtl'        => is_rtl(),
 		'i18n'         => array(
 			'loading'   => __( 'در حال افزودن…', 'coffee-lebas' ),
@@ -67,6 +69,30 @@ function cl_enqueue_assets() {
 		wp_enqueue_script(
 			'cl-hero',
 			CL_URI . '/assets/js/hero-scrub.js',
+			array( 'cl-site' ),
+			$v,
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
+		);
+
+		wp_enqueue_script(
+			'cl-banner-slider',
+			CL_URI . '/assets/js/banner-slider.js',
+			array( 'cl-site' ),
+			$v,
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
+		);
+	}
+
+	if ( function_exists( 'is_checkout' ) && is_checkout() ) {
+		wp_enqueue_script(
+			'cl-checkout-coupon',
+			CL_URI . '/assets/js/checkout-coupon.js',
 			array( 'cl-site' ),
 			$v,
 			array(

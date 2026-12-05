@@ -519,3 +519,13 @@ body .woo-endpoint button.button.alt:hover,
     transition: none;
   }
 }
+
+/* Coupon note: shown when an installment gateway hides the coupon area. */
+.cl-coupon-gateway-note {
+  margin: 0 0 1rem;
+  padding: 0.7rem 0.9rem;
+  border-inline-start: 3px solid var(--rose, #d8a9a8);
+  background: var(--cream, #f7f1eb);
+  font-size: var(--fs-xs);
+  color: var(--ink-muted);
+}

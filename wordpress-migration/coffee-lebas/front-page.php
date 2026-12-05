@@ -32,6 +32,7 @@ get_template_part(
 	)
 );
 
+get_template_part( 'template-parts/home/banner-slider' );
 get_template_part( 'template-parts/home/new-collection' );
 get_template_part( 'template-parts/home/sale-banner' );
 

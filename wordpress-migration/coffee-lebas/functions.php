@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'CL_VERSION', '1.0.5' );
+define( 'CL_VERSION', '1.1.0' );
 define( 'CL_DIR', get_template_directory() );
 define( 'CL_URI', get_template_directory_uri() );
 
@@ -25,4 +25,6 @@ require_once CL_DIR . '/inc/customizer.php';
 
 if ( class_exists( 'WooCommerce' ) ) {
 	require_once CL_DIR . '/inc/woocommerce.php';
+	require_once CL_DIR . '/inc/account.php';
+	require_once CL_DIR . '/inc/checkout.php';
 }

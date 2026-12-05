@@ -108,18 +108,21 @@ function cl_wishlist_url() {
  * @return array
  */
 function cl_announcement() {
-	return apply_filters(
-		'cl_announcement_messages',
-		array(
-			sprintf(
-				/* translators: %s: formatted amount */
-				__( 'ارسال رایگان برای خرید بالای %s تومان', 'coffee-lebas' ),
-				cl_price( cl_free_shipping_threshold() )
-			),
-			__( '۱۰٪ تخفیف اولین خرید با کد COFFEE10', 'coffee-lebas' ),
-			__( 'ارسال امن و بسته‌بندی هدیه در تمام سفارش‌ها', 'coffee-lebas' ),
-		)
+	$defaults = array(
+		sprintf(
+			/* translators: %s: formatted amount */
+			__( 'ارسال رایگان برای خرید نقدی بالای %s تومان', 'coffee-lebas' ),
+			cl_price( cl_free_shipping_threshold() )
+		),
+		__( '۱۰٪ تخفیف اولین خرید با کد COFFEE10', 'coffee-lebas' ),
+		__( 'ارسال امن و بسته‌بندی هدیه در تمام سفارش‌ها', 'coffee-lebas' ),
 	);
+
+	// Customizer › نوار اطلاعیه: one message per line; empty keeps the defaults.
+	$custom = (string) get_theme_mod( 'cl_announcement_text', '' );
+	$lines  = array_filter( array_map( 'trim', preg_split( '/\r\n|\r|\n/', $custom ) ) );
+
+	return apply_filters( 'cl_announcement_messages', $lines ? array_values( $lines ) : $defaults );
 }
 
 /**
